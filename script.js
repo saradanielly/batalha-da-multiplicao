@@ -87,17 +87,39 @@ const celula = document.querySelectorAll(".celula")[posicaoEscolhida];
 
 
     } else {
-        document.getElementById("mensagem").innerText =
-        `Resposta errada! Jogador ${jogadorAtual} perdeu a sua vez.`
-        celula.classList.remove("selecionada");
+
+    const proximoJogador = jogadorAtual === "X" ? "O" : "X";
+
+    const mensagem = document.getElementById("mensagem");
+
+    if (modoJogo === "PvC" && proximoJogador === "O") {
+
+        mensagem.textContent =
+            "Quase lá! Não desanime, continue praticando! O computador está preparando sua jogada. 🤖";
+
+    } else {
+
+        mensagem.textContent =
+            `Quase lá! Errar faz parte do aprendizado! Agora é a vez do Jogador ${proximoJogador}. 📚`;
+
+    }
+
+    celula.classList.remove("selecionada");
+
     posicaoEscolhida = null;
 
-    jogadorAtual = jogadorAtual === "X" ? "O" : "X";
+    jogadorAtual = proximoJogador;
 
     if (modoJogo === "PvC" && jogadorAtual === "O") {
+
+        setTimeout(() => {
         computadorResponder();
+        }, 3000);
+
     } else {
-    gerarPergunta(false);
+
+        gerarPergunta(false, false);
+
     }
     return;
     }

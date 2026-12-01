@@ -1,20 +1,53 @@
 @charset "UTF-8";
 
+:root {
+    --cor-fundo: #F4F7FB;
+    --cor-principal: #315B85;
+    --cor-secundaria: #5B9FD2;
+    --cor-destaque: #F5C451;
+    --cor-sucesso: #55A878;
+    --cor-erro: #E47777;
+    --cor-texto: #293747;
+    --cor-cartao: #FFFFFF;
+}
+   
 body {
-    background-image: url(folha-de-caderno_91756-90.jpg);
-    background-repeat: no-repeat;
-    
-    font-family: 'Passion One', cursive;
+    background-color: var(--cor-fundo);
+
+    background-image:
+        radial-gradient(
+            circle at 12% 15%,
+            rgba(245, 196, 81, 0.20) 0 70px,
+            transparent 71px
+        ),
+        radial-gradient(
+            circle at 88% 78%,
+            rgba(91, 159, 210, 0.16) 0 100px,
+            transparent 101px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 35px,
+            rgba(83, 133, 178, 0.10) 36px 37px
+        );
+
+    background-repeat: no-repeat, no-repeat, repeat;
+
+    font-family: 'Trebuchet MS', sans-serif;
+
     margin: 0;
+
     display: flex;
+
     justify-content: center;
+
     align-items: flex-start;
-    padding-top: 40px;
+
+    padding: 40px 16px;
+
     min-height: 100vh;
 
-    /*background: linear-gradient(45deg, #feca57, #3498db, #00ff99, #00ffff);
-    background-size: 400% 400%;
-    animation: fundoNeon 15s ease infinite;*/
+    box-sizing: border-box;
 }
 
 @keyframes fundoNeon {
@@ -24,17 +57,15 @@ body {
 }
 
 .titulo {
-    font-family: 'Passion One', cursive;
+   font-family: 'Passion One', cursive;
     width: 100%;
-    color: #f1c40f;
-    font-size: 52px;
+    color: var(--cor-principal);
+    font-size: clamp(36px, 5vw, 52px);
     text-align: center;
     margin-bottom: 10px;
     display: block;
-
-    text-shadow: 0 0 10px rgba(255,255,255,0.6);
-
-    animation: brilho 2s infinite alternate, subirDescer 2s infinite ease-in-out;
+    text-shadow: 2px 3px 0 rgba(245, 196, 81, 0.5);
+    animation: subirDescer 2s infinite ease-in-out;
 }
 
 @keyframes brilho {
@@ -51,26 +82,31 @@ body {
     100% {transform: translateY(-5px);}
 }
 
+
 .modo-jogo {
-    background: #ffeaa7;
-    padding: 8px 15px;
+    background: var(--cor-cartao);
+    padding: 12px 18px;
+    border: 2px solid var(--cor-secundaria);
     border-radius: 15px;
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     font-weight: bold;
     font-size: 16px;
-    cursor: pointer;
-    box-shadow: 0 4px 0 #fdcb6e;
+    color: var(--cor-texto);
+    box-shadow: 0 4px 0 rgba(49, 91, 133, 0.15);
 }
 
 .modo-jogo select {
-    padding: 5px 8px;
-    border-radius: 10px;
-    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--cor-secundaria);
+    background: #F4F7FB;
+    color: var(--cor-principal);
     font-weight: bold;
     cursor: pointer;
 }
+
 
 /* Container central */
 .container {
@@ -82,40 +118,66 @@ body {
 }
 
 /* Pergunta */
+
 #pergunta {
-    font-size: 48px;
-    color: #8e44ad;
+    font-size: clamp(36px, 5vw, 48px);
+    color: var(--cor-principal);
+    background: var(--cor-cartao);
+    padding: 15px 35px;
+    border-radius: 18px;
+    border: 2px dashed var(--cor-destaque);
+    box-shadow: 0 5px 12px rgba(49, 91, 133, 0.08);
     margin-bottom: 20px;
+    font-weight: bold;
 }
 
+
 /* Caixa de resposta */
+
 .resposta-box {
-    background: #f6e7c1;
-    padding: 10px 15px;
-    border-radius: 20px;
+    background: var(--cor-cartao);
+    padding: 12px 18px;
+    border: 2px solid #E7EDF4;
+    border-radius: 15px;
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
+    color: var(--cor-texto);
+    font-weight: bold;
 }
 
 .resposta-box input {
-    border: none;
+    border: 2px solid #D5E0EB;
     padding: 10px;
     border-radius: 10px;
     width: 80px;
     text-align: center;
     font-size: 18px;
+    color: var(--cor-texto);
+    outline: none;
+}
+
+.resposta-box input:focus {
+    border-color: var(--cor-secundaria);
+    box-shadow: 0 0 0 3px rgba(91, 159, 210, 0.15);
 }
 
 .resposta-box button {
-    background: #2ecc71;
+    background: var(--cor-sucesso);
     border: none;
-    padding: 10px 15px;
+    padding: 11px 18px;
     border-radius: 10px;
     color: white;
     cursor: pointer;
     font-weight: bold;
+    transition: 0.2s;
 }
+
+.resposta-box button:hover {
+    background: #39845B;
+    transform: translateY(-2px);
+}
+
 
 /* Placar */
 .placar {
