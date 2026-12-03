@@ -3,6 +3,9 @@ let tabuleiro = ["", "", "", "", "", "", "", "", ""];
 let posicaoEscolhida = null;
 let num1, num2;
 let modoJogo = "PvP";
+let computadorPensando = false;
+let temporizadorComputador = null;
+
 
 document.getElementById("modoJogo").addEventListener("change", (e) => {
     modoJogo = e.target.value;
@@ -21,6 +24,8 @@ function criarTabuleiro() {
     for (let i = 0; i < 9; i++) {
         const celula = document.createElement("button");
         celula.classList.add("celula");
+        celula.type = "button";
+        celula.setAttribute("aria-label", `Casa ${i + 1}, vazia`)
         celula.onclick = () => escolherPosicao(i);
         tabuleiroHTML.appendChild(celula);
     }
@@ -41,12 +46,21 @@ function gerarPergunta(isComputador = false, limparMensagem = true) {
 }
 
 function escolherPosicao(index) {
-    if (tabuleiro[index] !== "" || posicaoEscolhida !== null) return;
+    if (
+        computadorPensando ||
+        tabuleiro[index] !== "" || 
+        posicaoEscolhida !== null
+    ) return;
 
     const celulas = document.querySelectorAll(".celula");
     celulas.forEach(c => c.classList.remove("selecionada"));
 
     posicaoEscolhida = index;
+    
+    document.getElementById("anuncioAcessibilidade").textContent = 
+    `Casa ${index + 1} selecionada. Responda á multiplicação para marcar essa posição`;
+    
+
     celulas[index].classList.add("selecionada");
 }
 
@@ -112,7 +126,9 @@ const celula = document.querySelectorAll(".celula")[posicaoEscolhida];
 
     if (modoJogo === "PvC" && jogadorAtual === "O") {
 
-        setTimeout(() => {
+        computadorPensando = true;
+
+        temporizadorComputador = setTimeout(() => {
         computadorResponder();
         }, 3000);
 
@@ -130,19 +146,35 @@ const celula = document.querySelectorAll(".celula")[posicaoEscolhida];
 }
 
 function responder() {
+    if (computadorPensando) return;
+
     const campo = document.getElementById("resposta");
     const valor = campo.value.trim();
 
     if (valor === "") {
-        document.getElementById("mensagem").innerText = "Digite uma resposta!";
-    return;
+        document.getElementById("mensagem").innerText =
+            "Digite uma resposta!";
+        return;
     }
-    const resposta = parseInt(valor);
+
+    const resposta = Number(valor);
+
+    if (
+        !Number.isInteger(resposta) ||
+        resposta < 1 ||
+        resposta > 100
+    ) {
+        document.getElementById("mensagem").innerText =
+            "Digite um número inteiro entre 1 e 100!";
+        campo.value = "";
+        campo.focus();
+        return;
+    }
+
     verificarResposta(resposta);
 
     campo.value = "";
     campo.focus();
-    
 }
 
 function atualizarPlacar() {
@@ -186,6 +218,13 @@ function atualizarTabuleiro() {
     const celulas = document.querySelectorAll(".celula");
     celulas.forEach((celula, index) => {
         celula.innerText = tabuleiro[index];
+
+        celula.setAttribute(
+            "aria-label",
+            tabuleiro[index] === ""
+            ? `Casa ${index + 1}, vazia`
+            : `Casa ${index+1}, marcada com ${tabuleiro[index]}`
+        );
     });
 }
 
@@ -205,6 +244,9 @@ function trocarJogador() {
 
 function computadorResponder() {
     // escolhe uma posição aleatória vazia
+
+    computadorPensando = true;
+
     const vazias = tabuleiro.map((v,i) => v==="" ? i:null).filter(i=>i!== null);
     if (vazias.length === 0) return;
 
@@ -253,6 +295,7 @@ function computadorResponder() {
         }
 
         jogadorAtual = "X";
+        computadorPensando= false;
         gerarPergunta(false);
         posicaoEscolhida = null;
     }, 500);
@@ -287,6 +330,11 @@ function desativarTabuleiro() {
 
 // funçao reiniciar jogo
 function reiniciarJogo() {
+
+    clearTimeout(temporizadorComputador);
+    temporizadorComputador = null;
+    computadorPensando= false;
+
     tabuleiro = ["", "", "", "", "", "", "", "", ""];
     jogadorAtual = "X";
     posicaoEscolhida = null;
