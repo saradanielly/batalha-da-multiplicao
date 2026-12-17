@@ -50,12 +50,6 @@ body {
     box-sizing: border-box;
 }
 
-@keyframes fundoNeon {
-    0% { background-position: 0% 50%;}
-    50% { background-position: 100% 50%;}
-    100% { background-position: 0% 50%;}
-}
-
 .titulo {
    font-family: 'Passion One', cursive;
     width: 100%;
@@ -68,18 +62,9 @@ body {
     animation: subirDescer 2s infinite ease-in-out;
 }
 
-@keyframes brilho {
-    from {
-        text-shadow: 0 0 5px #fff, 0 0 10px #74b9ff;
-    }
-    to {
-        text-shadow: 0 0 15px #fff, 0 0 25px #55efc4;
-    }
-}
-
 @keyframes subirDescer {
-    0% {transform: translateY(0px); }
-    100% {transform: translateY(-5px);}
+    0%, 100% {transform: translateY(0px); }
+    50% {transform: translateY(-5px);}
 }
 
 
@@ -191,11 +176,11 @@ body {
 .ponto {
     background-color: var(--cor-cartao);
     padding: 12px 22px;
-    border-radius: 2px solid #dce7f1;
+    border: 2px solid #dce7f1;
     font-weight: bold;
     font-size: 18px;
     color: var(--cor-texto);
-    box-shadow: 0 4px 0 rgb(49, 91, 133, 0.12);
+    box-shadow: 0 4px 0 rgba(49, 91, 133, 0.12);
 }
 
 /* Tabuleiro */
@@ -228,7 +213,7 @@ body {
 
 .celula:active {
     transform: translateY(3px);
-    box-shadow: 0 2px 0 rgb(49, 91, 133, 0.20);
+    box-shadow: 0 2px 0 rgba(49, 91, 133, 0.20);
 }
 
 /* jogadores */
@@ -305,4 +290,11 @@ body {
 
 #mensagem:empty {
     display: none;
+}
+
+/* Acessibilidade: foco pelo teclado */
+button:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--cor-destaque);
+    outline-offset: 3px;
 }

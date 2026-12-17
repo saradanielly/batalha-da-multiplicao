@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,15 +25,17 @@
 
         
             <form class="resposta-box" onsubmit="responder(); return false;">
-                <span> Quanto é?</span>
-                <input id="resposta" type="number" min="1" max="100" step="1" required aria-label="Digite o resultado da multiplicação">
-                <button type="submit">OK</button>
+                <label for="resposta">Quanto é?</label>
+
+                <input id="resposta" type="number" min="1" max="100" step="1" required>
+                <button type="submit">Responder</button>
             </form>
         
         <p id="mensagem" role="status" aria-live="polite" aria-atomic="true"></p>
         <p id="anuncioAcessibilidade" class="leitor-tela" aria-live="polite" aria-atomic="true"></p>
+        <p id="anuncioJogada" class="leitor-tela" aria-live="assertive" aria-atomic="true"></p>
 
-        <div class="placar" aria-label="Placar da partida">
+        <div class="placar" role="group" aria-label="Placar da partida">
             <div class="ponto">
                 Jogador X: <span id="pontosX">0</span>
             </div>
@@ -42,7 +44,7 @@
             </div>
         </div>
 
-        <div id="tabuleiro" role="group" aria-label="Tabuleiro do jgo da velha"></div>
+        <div id="tabuleiro" role="group" aria-label="Tabuleiro do jogo da velha"></div>
         
 
         <div class="botoes-controle">

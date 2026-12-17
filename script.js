@@ -58,7 +58,7 @@ function escolherPosicao(index) {
     posicaoEscolhida = index;
     
     document.getElementById("anuncioAcessibilidade").textContent = 
-    `Casa ${index + 1} selecionada. Responda á multiplicação para marcar essa posição`;
+    `Casa ${index + 1} selecionada.`;
     
 
     celulas[index].classList.add("selecionada");
@@ -75,7 +75,11 @@ const celula = document.querySelectorAll(".celula")[posicaoEscolhida];
 
     if (resposta === num1 * num2) {
         tabuleiro[posicaoEscolhida] = jogadorAtual;
-        atualizarTabuleiro();
+        atualizarTabuleiro(); 
+
+        document.getElementById("anuncioJogada").textContent =
+            `Jogador ${jogadorAtual} marcou a casa ${posicaoEscolhida + 1}.`;
+
     celula.classList.remove("selecionada");
     celula.classList.add(jogadorAtual);
 
